@@ -1,0 +1,7 @@
+.about-card { max-width: 780px; padding: 20px; background: #fff; border: 1px solid var(--gr-border); border-radius: 8px; }
+.about-card h2 { margin: 0 0 7px; color: #2d3a33; font-size: 15px; }
+.about-card h2:not(:first-child) { margin-top: 19px; }
+.about-card p, .about-card li { color: #68756d; font-size: 12px; line-height: 1.7; }
+.about-card ul { padding-left: 19px; margin: 5px 0; }
+.contact-note { color: #89948d; font-size: 10px; }
+app-info-panel { display: block; max-width: 780px; margin-top: 14px; }

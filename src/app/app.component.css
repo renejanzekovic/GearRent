@@ -1,0 +1,14 @@
+:host { display: block; min-height: 100vh; }
+.site-layout { min-height: 100vh; display: flex; flex-direction: column; }
+.page-wrap {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 30px 0 64px;
+  flex: 1;
+}
+@media (max-width: 760px) {
+  .page-wrap { width: calc(100% - 32px); padding: 24px 0 44px; }
+}
+@media (max-width: 420px) {
+  .page-wrap { width: calc(100% - 28px); padding-top: 20px; }
+}

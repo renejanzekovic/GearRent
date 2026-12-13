@@ -1,0 +1,12 @@
+<app-page-title title="Moje rezervacije" subtitle="Tukaj lahko pregledaš svoje zahtevke in izposoje.">
+  <a mat-flat-button color="primary" routerLink="/oprema">Nova rezervacija</a>
+</app-page-title>
+<section class="reservation-section">
+  <div class="section-heading"><h2>Seznam rezervacij</h2><span>{{ reservations.length }} vzorčni zapisi</span></div>
+  <div class="reservation-list">
+    @for (reservation of reservations; track reservation.id) {
+      <app-reservation-row [reservation]="reservation"></app-reservation-row>
+    }
+  </div>
+</section>
+<app-info-panel title="Kako poteka rezervacija?" description="Administrator pregleda zahtevek. Po potrditvi se dogovoriš za prevzem opreme, ob vračilu pa se izposoja zaključi." [icon]="icons.info"></app-info-panel>

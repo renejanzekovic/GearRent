@@ -1,0 +1,96 @@
+<section class="hero-section">
+  <div class="hero-copy">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span> IZPOSOJA OPREME PREPROSTO IN HITRO</div>
+    <h1>Pravo opremo.<br><span>Ob pravem času.</span></h1>
+    <p class="hero-description">Potrebuješ prenosnik, fotoaparat ali projektor? Izberi opremo, preveri razpoložljivost in oddaj rezervacijo na enem mestu.</p>
+
+    <div class="hero-search" role="search">
+      <fa-icon [icon]="icons.search" class="search-symbol"></fa-icon>
+      <input
+        type="search"
+        name="equipmentSearch"
+        [(ngModel)]="searchText"
+        placeholder="Kaj potrebuješ za izposojo?"
+        aria-label="Poišči opremo"
+        (keyup.enter)="searchEquipment()">
+      <button type="button" (click)="searchEquipment()">Poišči opremo</button>
+    </div>
+    <div class="popular-searches">
+      <span>Priljubljeno:</span>
+      <button type="button" (click)="searchText = 'prenosnik'">Prenosnik</button>
+      <button type="button" (click)="searchText = 'fotoaparat'">Fotoaparat</button>
+      <button type="button" (click)="searchText = 'projektor'">Projektor</button>
+    </div>
+
+    <div class="hero-assurances">
+      <span><fa-icon [icon]="icons.check"></fa-icon> Enostavna rezervacija</span>
+      <span><fa-icon [icon]="icons.check"></fa-icon> Pregledne cene</span>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-label="Primer opreme za izposojo">
+    <div class="visual-window">
+      <div class="visual-window-top">
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span>GEARRENT / PONUDBA</span>
+      </div>
+      <div class="visual-main-product">
+        <div class="visual-product-icon"><fa-icon [icon]="icons.laptop"></fa-icon></div>
+        <div class="visual-product-copy">
+          <span class="visual-label">IZPOSTAVLJENA OPREMA</span>
+          <strong>Prenosnik za tvoje projekte</strong>
+          <span class="visual-price">od 4 € <small>/ dan</small></span>
+        </div>
+      </div>
+      <div class="visual-mini-products">
+        <div class="mini-product"><span class="mini-icon camera"><fa-icon [icon]="icons.camera"></fa-icon></span><span><strong>Foto oprema</strong><small>Za ustvarjanje</small></span></div>
+        <div class="mini-product"><span class="mini-icon audio"><fa-icon [icon]="icons.audio"></fa-icon></span><span><strong>Avdio oprema</strong><small>Za zvok in dogodke</small></span></div>
+      </div>
+      <div class="visual-bottom-note"><span class="available-dot"></span> Izberi opremo in rezerviraj termin</div>
+    </div>
+    <div class="floating-tag"><span class="floating-tag-icon"><fa-icon [icon]="icons.calendar"></fa-icon></span><span><strong>Rezervacija na enem mestu</strong><small>Preprosto in pregledno</small></span></div>
+  </div>
+</section>
+
+<section class="category-section">
+  <div class="section-heading">
+    <div><span class="section-kicker">RAZIŠČI PONUDBO</span><h2>Izberi kategorijo</h2><p>Začni z vrsto opreme, ki jo potrebuješ.</p></div>
+    <a class="section-link" routerLink="/oprema">Vsa oprema <fa-icon [icon]="icons.arrow"></fa-icon></a>
+  </div>
+  <div class="category-grid">
+    @for (category of categories; track category.name) {
+      <a class="category-card" [routerLink]="['/oprema']" [queryParams]="{ category: category.name }">
+        <span class="category-icon"><fa-icon [icon]="category.icon"></fa-icon></span>
+        <span class="category-copy"><strong>{{ category.name }}</strong><small>{{ category.description }}</small></span>
+        <fa-icon class="category-arrow" [icon]="icons.arrow"></fa-icon>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="equipment-section">
+  <div class="section-heading">
+    <div><span class="section-kicker">NA VOLJO ZA IZPOSOJO</span><h2>Priljubljena oprema</h2><p>Oglej si nekaj izdelkov iz naše ponudbe.</p></div>
+    <a class="section-link" routerLink="/oprema">Poglej celoten katalog <fa-icon [icon]="icons.arrow"></fa-icon></a>
+  </div>
+  <div class="equipment-grid">
+    @for (item of visibleItems; track item.id) {
+      <app-equipment-card [item]="item"></app-equipment-card>
+    }
+  </div>
+  <div class="empty-search" [class.visible]="visibleItems.length === 0">
+    <fa-icon [icon]="icons.box"></fa-icon>
+    <span>Med izpostavljeno opremo ni zadetkov. Poskusi poiskati opremo v celotnem katalogu.</span>
+    <a routerLink="/oprema">Odpri katalog</a>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="how-heading"><span class="section-kicker">KAKO DELUJE</span><h2>Izposoja v treh korakih</h2><p>Od izbire do prevzema brez zapletenih postopkov.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><span class="step-number">01</span><span class="step-icon"><fa-icon [icon]="icons.search"></fa-icon></span><h3>Izberi opremo</h3><p>V katalogu poišči izdelek, ki ga potrebuješ, in preberi njegove podrobnosti.</p></article>
+    <article class="step-card"><span class="step-number">02</span><span class="step-icon"><fa-icon [icon]="icons.calendar"></fa-icon></span><h3>Pošlji rezervacijo</h3><p>Izberi termin izposoje in oddaj zahtevo za rezervacijo.</p></article>
+    <article class="step-card"><span class="step-number">03</span><span class="step-icon"><fa-icon [icon]="icons.check"></fa-icon></span><h3>Prevzemi opremo</h3><p>Po potrditvi rezervacije opremo prevzemi na dogovorjenem mestu.</p></article>
+  </div>
+  <div class="how-cta"><div><strong>Si pripravljen poiskati opremo?</strong><span>Preveri ponudbo in izberi, kar potrebuješ.</span></div><a routerLink="/oprema">Razišči opremo <fa-icon [icon]="icons.arrow"></fa-icon></a></div>
+</section>

@@ -1,0 +1,6 @@
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 4px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.success { background: #edf5f0; color: #39795e; }
+.danger { background: #fbefee; color: #a9524b; }
+.info { background: #eef2f8; color: #536f96; }
+.warning { background: #f8f3e8; color: #947333; }

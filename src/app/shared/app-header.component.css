@@ -1,0 +1,93 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid #e8ece8;
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  width: min(1160px, calc(100% - 48px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #23332b;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #2f725d;
+  border-radius: 11px;
+  font-size: 17px;
+}
+
+.brand-copy strong { display: block; font-size: 17px; line-height: 1.15; letter-spacing: -.35px; }
+.brand-copy small { display: block; margin-top: 3px; color: #839087; font-size: 10px; }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex: 1;
+}
+
+.main-nav a, .login-link {
+  color: #59675f;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .15s ease;
+}
+
+.main-nav a:hover, .main-nav a.active, .login-link:hover { color: #2f725d; }
+
+.header-actions { display: flex; align-items: center; gap: 20px; flex: 0 0 auto; }
+.login-link { white-space: nowrap; }
+.register-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  color: #fff;
+  background: #2f725d;
+  border: 1px solid #2f725d;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .15s ease, transform .15s ease;
+}
+.register-link:hover { background: #245b4a; transform: translateY(-1px); }
+
+@media (max-width: 760px) {
+  .header-inner { width: min(100% - 32px, 1160px); min-height: 68px; gap: 20px; flex-wrap: wrap; padding: 12px 0; }
+  .main-nav { order: 3; flex-basis: 100%; gap: 24px; overflow-x: auto; padding: 2px 0 4px; }
+  .header-actions { margin-left: auto; gap: 13px; }
+  .main-nav a { white-space: nowrap; font-size: 12px; }
+}
+
+@media (max-width: 420px) {
+  .header-inner { width: calc(100% - 28px); }
+  .brand-copy small { display: none; }
+  .brand-mark { width: 34px; height: 34px; }
+  .register-link { min-height: 36px; padding: 0 11px; font-size: 11px; }
+  .login-link { font-size: 12px; }
+  .main-nav { gap: 18px; }
+}

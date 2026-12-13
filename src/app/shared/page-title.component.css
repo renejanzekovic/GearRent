@@ -1,0 +1,5 @@
+.page-title { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 24px; }
+.eyebrow { color: var(--gr-primary); font-size: 10px; letter-spacing: .4px; font-weight: 700; margin-bottom: 4px; }
+h1 { margin: 0; color: #263238; font-size: 27px; line-height: 1.25; font-weight: 700; letter-spacing: -.3px; }
+p { margin: 6px 0 0; color: var(--gr-muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 650px) { .page-title { align-items: flex-start; flex-direction: column; } h1 { font-size: 24px; } }

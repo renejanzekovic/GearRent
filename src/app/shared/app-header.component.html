@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/pregled" aria-label="GearRent – začetna stran">
+      <span class="brand-mark"><fa-icon [icon]="logoIcon"></fa-icon></span>
+      <span class="brand-copy"><strong>GearRent</strong><small>Izposoja opreme</small></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Glavna navigacija">
+      <a routerLink="/oprema" routerLinkActive="active">Oprema</a>
+      <a routerLink="/rezervacije" routerLinkActive="active">Moje rezervacije</a>
+      <a routerLink="/o-aplikaciji" routerLinkActive="active">Kako deluje</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="login-link" routerLink="/prijava">Prijava</a>
+      <a class="register-link" routerLink="/registracija">Ustvari račun</a>
+    </div>
+  </div>
+</header>

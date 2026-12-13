@@ -1,0 +1,25 @@
+<app-page-title title="Administracija" subtitle="Osnovni pregled opreme in rezervacij.">
+  <button mat-flat-button color="primary" type="button"><fa-icon [icon]="icons.plus"></fa-icon> Dodaj opremo</button>
+</app-page-title>
+<section class="admin-metrics" aria-label="Povzetek inventarja">
+  <app-metric-card label="Vseh enot opreme" [value]="equipment.length.toString()" note="V evidenci" [icon]="icons.box"></app-metric-card>
+  <app-metric-card label="Na voljo" [value]="availableCount.toString()" note="Proste za izposojo" [icon]="icons.available"></app-metric-card>
+  <app-metric-card label="Aktivne rezervacije" [value]="activeReservations.toString()" note="Potrjene ali v obdelavi" [icon]="icons.pending"></app-metric-card>
+</section>
+<mat-tab-group class="admin-tabs">
+  <mat-tab label="Oprema">
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Oprema</th><th>Inventarna št.</th><th>Kategorija</th><th>Lokacija</th><th>Status</th></tr></thead><tbody>
+      @for (item of equipment; track item.id) {
+        <tr><td><strong>{{ item.name }}</strong></td><td>{{ item.inventoryCode }}</td><td>{{ item.category }}</td><td>{{ item.location }}</td><td><app-status-badge [status]="item.status"></app-status-badge></td></tr>
+      }
+    </tbody></table></div>
+  </mat-tab>
+  <mat-tab label="Rezervacije">
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Številka</th><th>Uporabnik</th><th>Oprema</th><th>Obdobje</th><th>Status</th></tr></thead><tbody>
+      @for (reservation of reservations; track reservation.id) {
+        <tr><td><strong>{{ reservation.id }}</strong></td><td>{{ reservation.borrower }}</td><td>{{ reservation.equipmentName }}</td><td>{{ reservation.from }} – {{ reservation.to }}</td><td><app-status-badge [status]="reservation.status"></app-status-badge></td></tr>
+      }
+    </tbody></table></div>
+  </mat-tab>
+</mat-tab-group>
+<p class="admin-disclaimer">Administratorski prikaz je predstavitveni. Spremembe se še ne shranjujejo v podatkovno bazo.</p>

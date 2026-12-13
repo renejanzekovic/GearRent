@@ -1,0 +1,11 @@
+.admin-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 900px; margin: 0 0 18px; }
+.admin-tabs { max-width: 1040px; overflow: hidden; border: 1px solid var(--gr-border); border-radius: 8px; background: #fff; }
+.admin-table-wrap { overflow: auto; padding: 8px 14px 14px; }
+.admin-table { width: 100%; min-width: 650px; border-collapse: collapse; }
+.admin-table th { padding: 11px 9px; border-bottom: 1px solid var(--gr-border); color: #758179; font-size: 11px; font-weight: 600; text-align: left; }
+.admin-table td { padding: 11px 9px; border-bottom: 1px solid #edf0ee; color: #657169; font-size: 11px; white-space: nowrap; }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table td strong { color: #344139; font-weight: 600; }
+.admin-disclaimer { margin-top: 12px; color: #849088; font-size: 11px; }
+
+@media (max-width: 650px) { .admin-metrics { grid-template-columns: 1fr; } }

@@ -1,0 +1,14 @@
+<section class="auth-card">
+  <span class="auth-kicker">GEARRENT</span>
+  <h1>Prijava</h1>
+  <p class="auth-intro">Vnesi svoje podatke za pregled opreme in rezervacij.</p>
+  <form (ngSubmit)="submit()">
+    <mat-form-field appearance="outline"><mat-label>E-poštni naslov</mat-label><input matInput type="email" name="email" [(ngModel)]="email" required></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Geslo</mat-label><input matInput type="password" name="password" [(ngModel)]="password" required></mat-form-field>
+    <button mat-flat-button color="primary" type="submit" class="auth-submit">Prijavi se</button>
+  </form>
+  @if (message) { <div class="auth-message">{{ message }}</div> }
+  <p class="auth-switch">Še nimaš računa? <a routerLink="/registracija">Registracija</a></p>
+  <a class="back-home" routerLink="/pregled">Nazaj na pregled</a>
+  <p class="auth-note">Obrazec je samo predstavitveni in še ne preverja uporabniških podatkov.</p>
+</section>

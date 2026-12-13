@@ -1,0 +1,35 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #26382d;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --gr-primary: #2f725d;
+  --gr-primary-dark: #245b4a;
+  --gr-text: #26382d;
+  --gr-muted: #68776d;
+  --gr-border: #e3eae4;
+  --gr-surface: #ffffff;
+  --gr-background: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #fff; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+a { color: var(--gr-primary); outline-offset: 3px; }
+::selection { background: #dcece5; color: #194b3d; }
+
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-raised-button.mat-primary {
+  --mdc-filled-button-container-color: var(--gr-primary);
+  --mdc-filled-button-label-text-color: #fff;
+}
+.mat-mdc-outlined-button { border-color: var(--gr-border) !important; }
+.mat-mdc-card { font-family: Arial, Helvetica, sans-serif !important; box-shadow: none !important; }
+.mat-mdc-form-field { font-family: Arial, Helvetica, sans-serif; }
+.mat-mdc-tab .mdc-tab__text-label { font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
+.mat-mdc-tab-group { --mdc-tab-indicator-active-indicator-color: var(--gr-primary); --mat-tab-header-active-label-text-color: var(--gr-primary); }
+.mat-mdc-menu-item { font-family: Arial, Helvetica, sans-serif !important; }

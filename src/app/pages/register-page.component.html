@@ -1,0 +1,15 @@
+<section class="register-card">
+  <span class="auth-kicker">GEARRENT</span>
+  <h1>Registracija</h1>
+  <p>Izpolni osnovne podatke za ustvarjanje računa.</p>
+  <form (ngSubmit)="submit()">
+    <mat-form-field appearance="outline"><mat-label>Ime in priimek</mat-label><input matInput name="fullName" [(ngModel)]="fullName" required></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>E-poštni naslov</mat-label><input matInput type="email" name="email" [(ngModel)]="email" required></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Geslo</mat-label><input matInput type="password" name="password" [(ngModel)]="password" required minlength="8"></mat-form-field>
+    <button mat-flat-button color="primary" type="submit">Ustvari račun</button>
+  </form>
+  @if (message) { <div class="register-message">{{ message }}</div> }
+  <p class="register-login">Že imaš račun? <a routerLink="/prijava">Prijavi se</a></p>
+  <a class="back-home" routerLink="/pregled">Nazaj na pregled</a>
+  <p class="register-note">Obrazec je samo predstavitveni. Podatki se ne shranijo.</p>
+</section>
